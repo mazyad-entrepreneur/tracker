@@ -48,6 +48,7 @@ def show_log():
 
 print("1. Log revision")
 print("2. Show log")
+print("3. Delete last entry")
 choice = input("Choose: ")
 
 if choice == "1":
@@ -57,4 +58,11 @@ if choice == "1":
     print(f"🔥 Streak: {calculate_streak(entries)} day(s)")
 elif choice == "2":
     show_log()
-
+elif choice == "3":
+    entries = load_data()
+    if entries:
+        removed = entries.pop()
+        save_data(entries)
+        print(f"🗑️ Deleted: {removed['subject']}")
+    else:
+        print("Nothing to delete.")
